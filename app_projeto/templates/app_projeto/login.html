@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+<body>
+<h1>Login</h1>
+<form action="{% url 'login' %}" method="post">
+        {% csrf_token %}
+
+         <label>Email</label>
+            {{ form.email }}
+<br>
+
+            <label>Senha</label>
+            {{ form.password }}
+        <br>
+        <button type="submit">Login</button>
+    </form>
+
+       {% if form.password.errors or form.email.errors %}
+        <div style="color: red; margin-top: 10px;">
+            Usuário ou senha incorretos
+        </div>
+    {% endif %}
+
+    <button><a href="{% url '' %}">Voltar</a></button>
+</body>
+</html>
