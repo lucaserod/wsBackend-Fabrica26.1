@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Busca de Times - API Sports</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .search-container { margin-top: 50px; margin-bottom: 30px; }
+        .team-card { border: none; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; transition: 0.3s; }
+        .team-card:hover { transform: translateY(-5px); }
+        .logo-img { width: 150px; height: 150px; object-fit: contain; margin-bottom: 20px; }
+        .info-label { color: #6c757d; font-size: 0.9rem; margin-bottom: 2px; }
+        .info-value { font-weight: 600; color: #212529; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center search-container">
+        <div class="col-md-6 text-center">
+            <h2 class="fw-bold mb-4 text-primary">⚽ Football Finder</h2>
+            <form method="GET" class="input-group shadow-sm">
+                {{ form.team }}
+                <button class="btn btn-primary px-4" type="submit">Pesquisar</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+
+            {% if team %}
+            <div class="card team-card p-4 text-center bg-white">
+                {% if team.crest %}
+                    <img src="{{ team.crest }}" class="logo-img mx-auto" alt="Logo {{ team.name }}">
+                {% endif %}
+
+                <h1 class="h3 fw-bold mb-0">{{ team.name }}</h1>
+                <span class="badge bg-light text-dark mb-4 border">{{ team.tla }}</span>
+
+                <div class="row text-start g-3">
+                    <div class="col-6">
+                        <p class="info-label">📅 Fundação</p>
+                        <p class="info-value">{{ team.founded|default:"-" }}</p>
+                    </div>
+                    <div class="col-6">
+                        <p class="info-label">🏟️ Estádio</p>
+                        <p class="info-value">{{ team.venue }}</p>
+                    </div>
+                </div>
+
+                <div class="mt-4 d-grid">
+                    <a href="{{ team.website }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                        Mais informações no Google
+                    </a>
+                </div>
+            </div>
+
+            {% elif form.is_bound %}
+            <div class="alert alert-warning text-center border-0 shadow-sm" role="alert">
+                <strong>Ops!</strong> Nenhum time encontrado para "{{ request.GET.team }}".
+                <br><small>Tente nomes como "Flamengo", "Real Madrid" ou "PSG".</small>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const input = document.querySelector('input[name="team"]');
+        if (input) {
+            input.classList.add('form-control');
+            input.placeholder = "Ex: Manchester City...";
+        }
+    });
+</script>
+
+</body>
+</html>

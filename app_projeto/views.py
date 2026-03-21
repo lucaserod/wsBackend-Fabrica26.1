@@ -3,7 +3,7 @@ import datetime
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render, redirect
 from .models import Usuario
-from .forms import UsuarioForm, LoginForm
+from .forms import UsuarioForm, LoginForm, ApiForm
 import requests
 from django.contrib.auth.hashers import make_password, check_password
 from django.contrib.auth import login
@@ -98,3 +98,49 @@ def home_login_view(request):
     usuario = Usuario.objects.get(pk=usuario_id)
 
     return render(request, 'app_projeto/home_login.html' , {'usuario': usuario})
+
+
+
+def api_fut_view(request):
+    form = ApiForm(request.GET or None)
+    team_banco = None
+
+    if request.GET.get('team') and form.is_valid():
+        pesquisa = form.cleaned_data['team']
+
+        uri = f'https://v3.football.api-sports.io/teams'
+
+        params = {'search': pesquisa}
+        headers = {
+            'x-apisports-key': "a5a1c1b761c4966aa2a4f842c13cc296",
+            'x-rapidapi-host': "v3.football.api-sports.io"
+        }
+
+        try:
+            response = requests.get(uri, headers=headers, params=params) #altorizacao
+            print(f"Status da API: {response.status_code}") #teste terminal
+
+            if response.status_code == 200:
+                dados = response.json()
+                resultados = dados.get('response', [])
+
+                if resultados:
+                   team = resultados[0]
+
+                   team_banco = { #chave
+                       'name': team['team']['name'], #dicionario de traducao, pega a variavel team, name e traduz pra name, crest pra logo, etc
+                       'crest': team['team']['logo'], #usa nomes limpos no html
+                       'founded': team['team']['founded'],
+                       'venue': team['venue']['name'],
+                       'tla': team['team']['code'] or "N/A",
+                       'website': "https://www.google.com/search?q=" + team['team']['name']
+                   }
+                   print(f"encontrou o time: {team_banco['name']}") #teste terminal
+                else:
+                    print("nenhum time encontrado")
+            else:
+                print(f"Erro na resposta da API: {response.status_code}")
+        except Exception as erro:
+            print(f"Erro ao fazer a requisição: {erro}")
+
+    return render(request, 'app_projeto/team.html',{'form': form, 'team': team_banco})

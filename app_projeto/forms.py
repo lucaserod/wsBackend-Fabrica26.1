@@ -38,12 +38,10 @@ class LoginForm(forms.Form):
 class ApiForm(forms.ModelForm):
     class Meta:
         model = Api
-        fields = ['info1', 'info2']
+        fields = ['team']
         widgets = {
-            'info1': forms.TextInput(attrs={'class': 'form-control'}),
-            'info2': forms.TextInput(attrs={'class': 'form-control'}),
+            'team': forms.TextInput(attrs={'class': 'form-control'}),
         }
         labels = {
-            'info1': 'Informação 1',
-            'info2': 'Informação 2',
+            'team': 'Time',
         }

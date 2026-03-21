@@ -10,6 +10,17 @@
 <p>Sua idade: {{ usuario.age }}</p>
 <br>
 <a href="{% url 'update' usuario.id %}"><button>Atualizar</button></a>
+<a href="{% url 'detail' usuario.id %}"><button>Detalhes</button></a>
+<a href="{% url 'delete' usuario.id %}"><button>Deletar</button></a>
+        <form action="{% url 'team' %}" method="post">
+        {% csrf_token %}
+
+            {{ form.team }}
+<br>
+
+        <button type="submit">Pesquisar time</button>
+    </form>
+
 <br>
 </body>
 </html>

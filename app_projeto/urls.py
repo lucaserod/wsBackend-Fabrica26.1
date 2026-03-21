@@ -10,5 +10,6 @@ urlpatterns = [
     path('delete/<int:pk>/', views.delete_view, name='delete'),
     path('login/', views.login_view, name='login'),
     path('homelogin/', views.home_login_view, name='home_login'),
+    path('team/', views.api_fut_view, name='team'),
 
 ]
