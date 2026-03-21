@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Finder - Cadastro</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0;
+        }
+        .register-card {
+            max-width: 500px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .register-header {
+            background: linear-gradient(135deg, #0d6efd 0%, #004085 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .form-container {
+            padding: 30px;
+        }
+        .btn-register {
+            padding: 12px;
+            font-weight: bold;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+        /* Estilizando os erros do Django */
+        .errorlist {
+            list-style: none;
+            color: #dc3545;
+            padding: 0;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-card">
+        <div class="register-header">
+            <i class="fas fa-user-plus fa-3x mb-3"></i>
+            <h2 class="fw-bold mb-0">Criar Nova Conta</h2>
+            <p class="small opacity-75 mt-2">Junte-se à maior comunidade de fãs de futebol</p>
+        </div>
+
+        <div class="form-container">
+            <form action="{% url 'register' %}" method="post">
+                {% csrf_token %}
+
+                {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold text-secondary small text-uppercase">
+                            {{ field.label }}
+                        </label>
+                        {{ field }}
+
+                        {% if field.errors %}
+                            <div class="errorlist">
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary btn-register shadow-sm">
+                        Finalizar Cadastro
+                    </button>
+                    <a href="{% url '' %}" class="btn btn-link text-decoration-none text-muted">
+                        <i class="fas fa-arrow-left me-1"></i> Voltar ao início
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
