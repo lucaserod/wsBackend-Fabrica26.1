@@ -6,21 +6,24 @@ ENV PYTHONDONTWRITEBYTECODE 1
 ENV PYTHONUNBUFFERED 1
 
 # 3. Define a pasta de trabalho dentro do container
-WORKDIR /app
+WORKDIR /app_projeto
 
 # 4. Instala dependências do sistema (necessárias para o banco de dados e bibliotecas)
 RUN apt-get update && apt-get install -y \
+    python3-dev \
     build-essential \
     libpq-dev \
+    gcc \
     --no-install-recommends && \
     rm -rf /var/lib/apt/lists/*
 
+RUN pip install --upgrade pip setuptools wheel
 # 5. Copia o arquivo de requisitos e instala as bibliotecas do Python
-COPY requirements.txt /app/
+COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # 6. Copia todo o restante do seu projeto para dentro do container
-COPY . /app/
+COPY . .
 
 # 7. Informa qual porta o container vai usar (o padrão do Django é 8000)
 EXPOSE 8000
