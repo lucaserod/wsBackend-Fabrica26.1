@@ -1,5 +1,5 @@
 from django import forms
-from .models import Usuario, Api
+from .models import Usuario
 
 
 #forms é para o usuario
@@ -35,13 +35,9 @@ class LoginForm(forms.Form):
 
 
 
-class ApiForm(forms.ModelForm):
-    class Meta:
-        model = Api
-        fields = ['team']
-        widgets = {
-            'team': forms.TextInput(attrs={'class': 'form-control'}),
-        }
-        labels = {
-            'team': 'Time',
-        }
+class ApiForm(forms.Form):
+       team = forms.CharField(
+           label='Time',
+              max_length=100,
+                widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Digite o nome do time'})
+       )

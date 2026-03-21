@@ -1,24 +1,106 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atualizar</title>
+    <title>Atualizar Perfil - Football Finder</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #f4f7f6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0;
+        }
+        .update-card {
+            max-width: 550px;
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+        .update-header {
+            background: #f8f9fa;
+            border-bottom: 1px solid #eee;
+            padding: 25px;
+            border-radius: 15px 15px 0 0;
+            text-align: center;
+        }
+        .form-body {
+            padding: 30px;
+        }
+        .btn-update {
+            background-color: #ffc107; /* Cor de alerta/edição */
+            border: none;
+            color: #000;
+            font-weight: bold;
+            padding: 12px;
+            transition: 0.3s;
+        }
+        .btn-update:hover {
+            background-color: #e0a800;
+            transform: translateY(-2px);
+        }
+        .field-container {
+            margin-bottom: 1.5rem;
+        }
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #555;
+            margin-bottom: 8px;
+            display: block;
+        }
+    </style>
 </head>
 <body>
-    <!-- Função basica para receber um form ja preenchido do usuario -->
-    <h1>Atualizar usuario:</h1>
-    <form action="{% url 'update' usuario.id %}" method="post">
-        {% csrf_token %}
-        {% for field in form %}
-            <br>
-            {{ field.label_tag }}
-            <br>
-            {{ field }}
-            <br>
-        {% endfor %}
-        <input type="submit" value="update">
-    </form>
-    <button><a href="{% url 'home_login' %}">Voltar</a></button>
+
+    <div class="update-card">
+        <div class="update-header">
+            <div class="text-warning mb-2">
+                <i class="fas fa-user-edit fa-3x"></i>
+            </div>
+            <h3 class="fw-bold mb-0">Editar Perfil</h3>
+            <p class="text-muted small">Altere as informações abaixo para manter seus dados em dia.</p>
+        </div>
+
+        <div class="form-body">
+            <form action="{% url 'update' usuario.id %}" method="post">
+                {% csrf_token %}
+
+                {% for field in form %}
+                    <div class="field-container">
+                        <label class="form-label">
+                            <i class="fas fa-caret-right me-1 text-primary"></i>{{ field.label }}
+                        </label>
+                        {{ field }}
+
+                        {% if field.errors %}
+                            <div class="text-danger small mt-1">
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-update shadow-sm">
+                        <i class="fas fa-check-circle me-2"></i>Salvar Alterações
+                    </button>
+
+                    <a href="{% url 'home_login' %}" class="btn btn-link text-decoration-none text-muted mt-2">
+                        <i class="fas fa-times me-1"></i> Cancelar e Voltar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
 </body>
 </html>

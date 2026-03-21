@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Histórico de Buscas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .card-historico {
+            border: none;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+        .card-historico:hover {
+            transform: scale(1.01);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        }
+        .img-time {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            background: #fff;
+            padding: 5px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold text-primary m-0">⚽ Meu Histórico</h2>
+                <a href="{% url 'team' %}" class="btn btn-outline-primary btn-sm px-4">
+                    Voltar para Busca
+                </a>
+            </div>
+
+            <hr class="mb-5">
+
+            {% for item in historico %}
+            <div class="card card-historico shadow-sm mb-3">
+                <div class="card-body d-flex align-items-center justify-content-between">
+
+                    <div class="d-flex align-items-center">
+                        <img src="{{ item.team_logo }}" alt="Logo {{ item.team_name }}" class="img-time shadow-sm me-4">
+
+                        <div>
+                            <h5 class="mb-1 fw-bold">{{ item.team_name }}</h5>
+                            <p class="text-muted small mb-0">
+                                Pesquisado em: {{ item.date_searched|date:"d/m/Y - H:i" }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <a href="{% url 'team' %}?team={{ item.team_name }}" class="btn btn-primary px-4 rounded-pill">
+                        Ver novamente
+                    </a>
+
+                </div>
+            </div>
+
+            {% empty %}
+            <div class="text-center py-5 bg-white rounded shadow-sm">
+                <p class="text-muted fs-5">Você ainda não tem buscas registradas.</p>
+                <a href="{% url 'team' %}" class="btn btn-primary mt-2">Fazer minha primeira busca</a>
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

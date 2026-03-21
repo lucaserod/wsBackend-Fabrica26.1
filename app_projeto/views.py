@@ -1,8 +1,9 @@
 import datetime
 
+from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render, redirect
-from .models import Usuario
+from .models import Usuario, Historico
 from .forms import UsuarioForm, LoginForm, ApiForm
 import requests
 from django.contrib.auth.hashers import make_password, check_password
@@ -31,12 +32,6 @@ def register_view(request):
 
     return render(request, 'app_projeto/home.html', {'form': form}) #apos terminar formulario, ou seja, eu tenho que fazer uma parte de login e integrar a api
 
-
-def list_view(request):
-    usuarios = Usuario.objects.all()
-    if usuarios:
-        return render(request, 'app_projeto/list.html', {'usuarios': usuarios})
-    return render(request, 'app_projeto/list.html')
 
 
 def detail_view(request, pk):
@@ -136,6 +131,19 @@ def api_fut_view(request):
                        'website': "https://www.google.com/search?q=" + team['team']['name']
                    }
                    print(f"encontrou o time: {team_banco['name']}") #teste terminal
+
+                   if request.user.is_authenticated:
+                      try:
+                            usuarioid = Usuario.objects.get(pk=request.session['usuario_id'])
+                            Historico.objects.create(
+                                usuario=usuarioid,
+                                team_name=team_banco['name'],
+                                team_logo=team_banco['crest']
+                            )
+                            print(f"Histórico salvo para o usuário: {usuarioid.first_name}")
+                      except Usuario.DoesNotExist:
+                            print("Usuário não encontrado para salvar o histórico")
+
                 else:
                     print("nenhum time encontrado")
             else:
@@ -144,3 +152,9 @@ def api_fut_view(request):
             print(f"Erro ao fazer a requisição: {erro}")
 
     return render(request, 'app_projeto/team.html',{'form': form, 'team': team_banco})
+
+@login_required
+def historico_view(request):
+    usuarioid = Usuario.objects.get(pk=request.session['usuario_id'])
+    historico = Historico.objects.filter(usuario=usuarioid).order_by('-date_searched')
+    return render(request, 'app_projeto/historico.html', {'historico': historico})
