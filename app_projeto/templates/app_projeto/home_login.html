@@ -64,7 +64,7 @@
                         <a href="{% url 'historico' %}" class="btn btn-outline-secondary btn-custom">
                             <i class="fas fa-history me-1"></i> Histórico
                         </a>
-                        <a href="{% url 'delete' usuario.id %}" class="btn btn-outline-danger btn-custom">
+                        <a href="{% url 'deleted' usuario.id %}" class="btn btn-outline-danger btn-custom">
                             <i class="fas fa-trash me-1"></i> Deletar
                         </a>
                     </div>
@@ -94,9 +94,9 @@
             </div>
 
             <div class="text-center mt-4">
-                <button onclick="history.back()" class="btn btn-link text-decoration-none text-muted">
-                    <i class="fas fa-arrow-left me-1"></i> Voltar à página anterior
-                </button>
+                <a href="{% url '' %}" class="btn btn-link text-decoration-none text-muted">
+                    <i class="fas fa-home me-1"></i> Voltar à página inicial
+                </a>
             </div>
 
         </div>

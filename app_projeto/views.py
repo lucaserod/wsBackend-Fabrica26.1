@@ -47,7 +47,7 @@ def delete_view(request, pk):
         usuario.delete()
         #  204 No Content Explicação: O servidor processou o pedido com sucesso, mas não devolveu nenhum conteúdo.
         request.status_code = 204
-        return redirect('app_projeto/list')
+        return render(request, 'app_projeto/deleted.html')
 
 
 def update_view(request, pk):

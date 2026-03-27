@@ -34,9 +34,15 @@
 
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h2 class="fw-bold text-primary m-0">⚽ Meu Histórico</h2>
-                <a href="{% url 'team' %}" class="btn btn-outline-primary btn-sm px-4">
-                    Voltar para Busca
-                </a>
+
+                <div class="d-flex gap-2">
+                    <a href="{% url 'home_login' %}" class="btn btn-outline-secondary btn-sm px-4">
+                        🏠 Início
+                    </a>
+                    <a href="{% url 'team' %}" class="btn btn-outline-primary btn-sm px-4">
+                        🔍 Voltar para Busca
+                    </a>
+                </div>
             </div>
 
             <hr class="mb-5">
@@ -66,7 +72,10 @@
             {% empty %}
             <div class="text-center py-5 bg-white rounded shadow-sm">
                 <p class="text-muted fs-5">Você ainda não tem buscas registradas.</p>
-                <a href="{% url 'team' %}" class="btn btn-primary mt-2">Fazer minha primeira busca</a>
+                <div class="d-flex justify-content-center gap-2 mt-3">
+                    <a href="{% url 'home_login' %}" class="btn btn-outline-secondary">Voltar ao Início</a>
+                    <a href="{% url 'team' %}" class="btn btn-primary">Fazer minha primeira busca</a>
+                </div>
             </div>
             {% endfor %}
 
